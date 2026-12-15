@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nasir Ahmed | Academic Portfolio & Curriculum Vitae</title>
+    
+    <!-- Tailwind CSS for responsive layout and utility styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Playfair Display for scholarly headings & Inter for clean readability -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome for crisp academic & contact icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    colors: {
+                        emeraldScholar: {
+                            950: '#062627',
+                            900: '#0b3839',
+                            800: '#114b4d',
+                            700: '#186365',
+                            100: '#e6f2f2',
+                            50: '#f3f9f9',
+                        },
+                        goldAccent: {
+                            500: '#c59b27',
+                            600: '#a88119',
+                            100: '#fbf5e6',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Subtle geometric scholarly background pattern for the sticky header */
+        .scholar-pattern {
+            background-color: #092e2f;
+            background-image: 
+                radial-gradient(circle at 15% 50%, rgba(197, 155, 39, 0.14) 0%, transparent 45%),
+                radial-gradient(circle at 85% 20%, rgba(255, 255, 255, 0.08) 0%, transparent 40%),
+                url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23c59b27' fill-opacity='0.07'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+
+        /* Full-page subtle library background layer */
+        .library-backdrop-layer {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+            overflow: hidden;
+            background: linear-gradient(160deg, #eef4f4 0%, #f8fafc 48%, #f5efe2 100%);
+        }
+
+        .library-backdrop-layer img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            opacity: 0.14;
+            filter: saturate(0.75) contrast(1.03);
+        }
+
+        .library-backdrop-scrim {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+                180deg,
+                rgba(248, 250, 252, 0.78) 0%,
+                rgba(241, 246, 246, 0.84) 55%,
+                rgba(250, 246, 238, 0.86) 100%
+            );
+        }
+
+        /* Circular cropped portrait styling */
+        .portrait-frame {
+            position: relative;
+            overflow: hidden;
+            border-radius: 9999px;
+            border: 2.5px solid #c59b27;
+            background-color: #062627;
+            box-shadow: 0 8px 20px -4px rgba(0, 0, 0, 0.35);
+        }
+
+        .portrait-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: 50% 20%;
+            display: block;
+        }
+
+        /* Sticky Header Transition & Depth */
+        #sticky-header {
+            position: sticky;
+            top: 0;
+            z-index: 40;
+            transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* Compact state when user scrolls down so cards slide cleanly underneath */
+        #sticky-header.is-scrolled {
+            padding-top: 0.75rem;
+            padding-bottom: 0.75rem;
+            box-shadow: 0 12px 30px -5px rgba(6, 38, 39, 0.35);
+            border-bottom-width: 3px;
+        }
+
+        #sticky-header.is-scrolled .header-extra {
+            max-height: 0;
+            opacity: 0;
+            margin-top: 0;
+            padding-top: 0;
+            overflow: hidden;
+            border-top-width: 0;
+        }
+
+        #sticky-header.is-scrolled .portrait-size {
+            width: 3rem;
+            height: 3rem;
+        }
+
+        .portrait-size {
+            width: 4.5rem;
+            height: 4.5rem;
+            transition: width 0.3s ease, height 0.3s ease;
+        }
+
+        @media (min-width: 640px) {
+            .portrait-size {
+                width: 5.25rem;
+                height: 5.25rem;
+            }
+            #sticky-header.is-scrolled .portrait-size {
+                width: 3.25rem;
+                height: 3.25rem;
+            }
+        }
+
+        .header-extra {
+            max-height: 240px;
+            opacity: 1;
+            transition: all 0.35s ease;
+        }
+
+        /* Distinct Card Styling & Hover Depth */
+        .cv-card {
+            position: relative;
+            z-index: 10;
+            backdrop-filter: blur(4px);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .cv-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 24px -8px rgba(15, 23, 42, 0.08);
+        }
+
+        /* Print / Save as PDF Styles (A4 Optimized) */
+        @media print {
+            @page {
+                size: A4 portrait;
+                margin: 12mm 14mm;
+            }
+
+            body {
+                background: #ffffff !important;
+                color: #0f172a !important;
+                font-size: 10pt !important;
+                padding: 0 !important;
+            }
+
+            .no-print,
+            .library-backdrop-layer {
+                display: none !important;
+            }
+
+            #sticky-header {
+                position: static !important;
+                box-shadow: none !important;
+                border-radius: 8px !important;
+                padding: 16px 20px !important;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+
+            #sticky-header.is-scrolled .header-extra {
+                max-height: none !important;
+                opacity: 1 !important;
+                margin-top: 0.75rem !important;
+                padding-top: 0.75rem !important;
+                border-top-width: 1px !important;
+            }
+
+            main {
+                max-width: 100% !important;
+                padding: 12px 0 0 0 !important;
+                margin: 0 !important;
+            }
+
+            .cv-card {
+                box-shadow: none !important;
+                transform: none !important;
+                break-inside: avoid;
+                page-break-inside: avoid;
+                margin-bottom: 12px !important;
+                padding: 12px 16px !important;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+        }
+    </style>
+</head>
+<body class="bg-slate-100 text-slate-800 antialiased selection:bg-emeraldScholar-800 selection:text-white">
+
+    <!-- Subtle Full-Page University Library Background Layer -->
+    <div class="library-backdrop-layer" aria-hidden="true">
+        <img
+            src="library-bg.jpg"
+            alt="IIUC Library Background"
+            onerror="this.style.display='none';"
+        >
+        <div class="library-backdrop-scrim"></div>
+    </div>
+
+    <!-- Floating Quick Action Toolbar (Hidden in Print) -->
+    <div class="no-print relative z-40 bg-emeraldScholar-950 text-slate-200 text-xs py-2 px-4 border-b border-emeraldScholar-800">
+        <div class="max-w-4xl mx-auto flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+                <span class="inline-block w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                <span class="font-medium tracking-wide">Academic Portfolio &amp; Curriculum Vitae</span>
+            </div>
+            <div class="flex items-center gap-2">
+                <button onclick="copyEmail()" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emeraldScholar-800 hover:bg-emeraldScholar-700 text-white transition cursor-pointer">
+                    <i class="fa-regular fa-copy"></i>
+                    <span id="copy-btn-text">Copy Email</span>
+                </button>
+                <button onclick="window.print()" class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-goldAccent-500 hover:bg-goldAccent-600 text-emeraldScholar-950 font-semibold shadow-sm transition cursor-pointer">
+                    <i class="fa-solid fa-file-pdf"></i>
+                    <span>Print / Save PDF</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Pinned / Sticky Top Identity Header -->
+    <header id="sticky-header" class="scholar-pattern text-white border-b-4 border-goldAccent-500 shadow-lg py-6 sm:py-7 px-4 sm:px-6">
+        <div class="max-w-4xl mx-auto">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                
+                <!-- Cropped Circular Portrait + Name, Department & University -->
+                <div class="flex items-center gap-4">
+                    <div class="portrait-frame portrait-size shrink-0">
+                        <img
+                            id="profile-photo"
+                            src="profile.jpg"
+                            alt="Nasir Ahmed"
+                            onerror="this.style.display='none'; document.getElementById('profile-fallback').classList.remove('hidden');"
+                        >
+                        <div id="profile-fallback" class="hidden w-full h-full flex flex-col items-center justify-center bg-emeraldScholar-950 text-goldAccent-500">
+                            <svg class="w-7 h-7" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                <path d="M12 12c2.761 0 5-2.239 5-5s-2.239-5-5-5-5 2.239-5 5 2.239 5 5 5zm0 2c-3.866 0-7 2.239-7 5v1h14v-1c0-2.761-3.134-5-7-5z"/>
+                            </svg>
+                            <span class="text-[10px] font-bold tracking-wider uppercase">NA</span>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="flex flex-wrap items-center gap-2.5">
+                            <h1 class="font-serif text-2xl sm:text-3xl md:text-4xl font-bold tracking-wide text-white uppercase">
+                                Nasir Ahmed
+                            </h1>
+                            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-goldAccent-500/20 text-amber-200 border border-goldAccent-500/40">
+                                ID: HS243023
+                            </span>
+                        </div>
+                        <p class="text-sm sm:text-base text-emerald-100 font-medium mt-1">
+                            3rd Year (5th Semester) <span class="text-goldAccent-500 mx-1">|</span> Department of Sciences of Hadith and Islamic Studies
+                        </p>
+                        <p class="text-xs sm:text-sm text-amber-200/90 font-semibold tracking-wide mt-0.5 flex items-center gap-1.5">
+                            <i class="fa-solid fa-building-columns text-goldAccent-500"></i>
+                            International Islamic University Chittagong (IIUC)
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Print / Save PDF Button -->
+                <div class="no-print hidden sm:flex md:flex-col items-end gap-2 shrink-0">
+                    <button onclick="window.print()" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-xs font-medium text-white backdrop-blur-sm transition cursor-pointer">
+                        <i class="fa-solid fa-file-pdf text-goldAccent-500"></i>
+                        <span>Print / Save PDF</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Collapsible Contact & Social Badges (Facebook, WhatsApp, Phone, Email, Address) -->
+            <div class="header-extra mt-4 pt-3.5 border-t border-white/15">
+                <div class="flex flex-wrap items-center gap-2 sm:gap-2.5 text-xs sm:text-sm text-slate-100">
+                    <!-- Facebook Link -->
+                    <a
+                        href="https://www.facebook.com/search/top?q=Nasir%20Ahmed"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        title="Facebook: Nasir Ahmed"
+                        class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[#1877F2]/25 hover:bg-[#1877F2]/40 border border-[#1877F2]/50 text-white font-medium transition"
+                    >
+                        <svg class="w-4 h-4 text-[#60a5fa] shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                            <path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z"/>
+                        </svg>
+                        <span>Nasir Ahmed</span>
+                    </a>
+
+                    <!-- WhatsApp Link -->
+                    <a
+                        href="https://wa.me/8801571500779"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        title="WhatsApp: +880 1571-500779"
+                        class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[#25D366]/20 hover:bg-[#25D366]/35 border border-[#25D366]/45 text-white font-medium transition"
+                    >
+                        <svg class="w-4 h-4 text-[#4ade80] shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                            <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.763.461 3.485 1.336 5.004L2 22l5.164-1.355A9.927 9.927 0 0012.031 22c5.516 0 9.969-4.453 9.969-9.969S17.547 2 12.031 2zm5.813 14.172c-.242.68-1.402 1.305-1.93 1.383-.492.078-1.133.109-1.836-.117-.422-.133-.969-.313-1.664-.609-2.922-1.258-4.828-4.195-4.977-4.391-.148-.195-1.188-1.578-1.188-3.016 0-1.438.75-2.141 1.016-2.438.266-.297.578-.375.773-.375.195 0 .391.008.563.016.18.008.422-.07.664.508.25.594.844 2.063.922 2.211.078.148.125.328.023.523-.102.195-.148.32-.297.492-.148.172-.313.391-.445.523-.148.148-.305.313-.133.609.172.297.766 1.266 1.648 2.055 1.133 1.008 2.086 1.32 2.383 1.469.297.148.469.125.641-.078.172-.203.742-.867.938-1.164.195-.297.398-.25.664-.148.266.102 1.695.797 1.984.945.289.148.484.219.555.344.078.125.078.727-.164 1.406z"/>
+                        </svg>
+                        <span>+880 1571-500779</span>
+                    </a>
+
+                    <a href="tel:+8801571500779" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/15 border border-white/10 transition">
+                        <i class="fa-solid fa-phone text-goldAccent-500"></i>
+                        <span>+880 1571-500779</span>
+                    </a>
+                    <a href="mailto:nasirahmediiuc24@gmail.com" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/15 border border-white/10 transition">
+                        <i class="fa-solid fa-envelope text-goldAccent-500"></i>
+                        <span>nasirahmediiuc24@gmail.com</span>
+                    </a>
+                    <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-white/10 border border-white/10">
+                        <i class="fa-solid fa-location-dot text-goldAccent-500"></i>
+                        <span>Hazrat Uthman (R.) Hall, IIUC, Kumira, Chattogram</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Scrollable Content Area (Slides smoothly underneath the sticky header) -->
+    <main class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 py-8 space-y-6">
+
+        <!-- Helpful GitHub Asset Placement Note (Hidden when printing) -->
+        <aside class="no-print cv-card bg-amber-50/90 border border-amber-300/80 rounded-xl px-4 py-3 text-xs text-amber-950 flex items-start gap-2.5">
+            <i class="fa-solid fa-circle-info text-goldAccent-600 mt-0.5 shrink-0"></i>
+            <p class="leading-relaxed">
+                <strong>GitHub Upload Tip:</strong> Place your portrait image in the same repository folder as <code class="px-1.5 py-0.5 rounded bg-amber-100 font-semibold">index.html</code> and name it <code class="px-1.5 py-0.5 rounded bg-amber-100 font-semibold">profile.jpg</code> (cropped cleanly with top-head framing). For the subtle library background, upload your IIUC library photo in the same folder as <code class="px-1.5 py-0.5 rounded bg-amber-100 font-semibold">library-bg.jpg</code>. If either file is not uploaded yet, a clean fallback automatically appears.
+            </p>
+        </aside>
+
+        <!-- Section 1: Career Objective (Warm Ivory / Gold Accent Card) -->
+        <section class="cv-card bg-[#fffdf8] rounded-2xl p-6 sm:p-7 shadow-sm border border-amber-200/70 border-l-4 border-l-goldAccent-500">
+            <div class="flex items-center gap-3 mb-3">
+                <div class="w-9 h-9 rounded-xl bg-goldAccent-100 text-goldAccent-600 flex items-center justify-center shrink-0">
+                    <i class="fa-solid fa-compass text-base"></i>
+                </div>
+                <h2 class="font-serif text-xl font-bold text-emeraldScholar-950 tracking-tight">Career Objective</h2>
+            </div>
+            <p class="text-slate-700 leading-relaxed text-sm sm:text-base text-justify">
+                A dedicated undergraduate student in <strong>Sciences of Hadith and Islamic Studies</strong> aiming to build a career as an ideal educator and a socially responsible entrepreneur. Passionate about imparting ethical and academic knowledge while developing sustainable initiatives that serve the community and promote human welfare.
+            </p>
+        </section>
+
+        <!-- Section 2: Academic Qualifications (Crisp White & Emerald Timeline Card) -->
+        <section class="cv-card bg-white rounded-2xl p-6 sm:p-7 shadow-sm border border-slate-200/90 border-l-4 border-l-emeraldScholar-800">
+            <div class="flex items-center gap-3 mb-5">
+                <div class="w-9 h-9 rounded-xl bg-emeraldScholar-100 text-emeraldScholar-800 flex items-center justify-center shrink-0">
+                    <i class="fa-solid fa-book-open-reader text-base"></i>
+                </div>
+                <h2 class="font-serif text-xl font-bold text-emeraldScholar-950 tracking-tight">Academic Qualifications</h2>
+            </div>
+
+            <div class="relative border-l-2 border-emeraldScholar-200 ml-3 sm:ml-4 space-y-5 pl-5 sm:pl-6">
+                
+                <!-- Degree 1: Honours -->
+                <div class="relative bg-emeraldScholar-50/70 rounded-xl p-4 sm:p-5 border border-emeraldScholar-100">
+                    <span class="absolute -left-[29px] sm:-left-[33px] top-5 w-3.5 h-3.5 rounded-full bg-emeraldScholar-800 ring-4 ring-white"></span>
+                    <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-2">
+                        <div>
+                            <span class="inline-block px-2.5 py-0.5 rounded-md text-xs font-semibold bg-emeraldScholar-800 text-white mb-1.5">
+                                Ongoing • 5th Semester (3rd Year)
+                            </span>
+                            <h3 class="text-base sm:text-lg font-bold text-slate-900">
+                                Bachelor of Arts (Honours) in Sciences of Hadith and Islamic Studies
+                            </h3>
+                            <p class="text-sm font-medium text-emeraldScholar-800 mt-0.5">
+                                International Islamic University Chittagong (IIUC)
+                            </p>
+                        </div>
+                        <div class="sm:text-right shrink-0 mt-1 sm:mt-0">
+                            <span class="inline-block px-3 py-1 rounded-lg bg-white border border-emeraldScholar-200 text-sm font-bold text-emeraldScholar-900 shadow-2xs">
+                                CGPA: 3.37 / 4.00
+                            </span>
+                            <p class="text-xs text-slate-500 mt-1">Session: 2024–2025</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Degree 2: Alim -->
+                <div class="relative bg-slate-50 rounded-xl p-4 sm:p-5 border border-slate-200/80">
+                    <span class="absolute -left-[29px] sm:-left-[33px] top-5 w-3.5 h-3.5 rounded-full bg-goldAccent-500 ring-4 ring-white"></span>
+                    <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-2">
+                        <div>
+                            <h3 class="text-base sm:text-lg font-bold text-slate-900">
+                                Alim <span class="text-sm font-normal text-slate-500">(Equivalent to HSC)</span>
+                            </h3>
+                            <p class="text-sm font-medium text-slate-700 mt-0.5">
+                                Ta'mirul Millat Kamil Madrasah, Dhaka
+                            </p>
+                            <p class="text-xs text-slate-500 mt-1">
+                                Group: <strong class="text-slate-700">General</strong> &bull; Board: <strong class="text-slate-700">Bangladesh Madrasah Education Board</strong>
+                            </p>
+                        </div>
+                        <div class="sm:text-right shrink-0 mt-1 sm:mt-0">
+                            <span class="inline-block px-3 py-1 rounded-lg bg-goldAccent-100 border border-amber-300/70 text-sm font-bold text-amber-900">
+                                GPA: 5.00 / 5.00
+                            </span>
+                            <p class="text-xs text-slate-500 mt-1">Passing Year: 2023</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Degree 3: Dakhil -->
+                <div class="relative bg-slate-50 rounded-xl p-4 sm:p-5 border border-slate-200/80">
+                    <span class="absolute -left-[29px] sm:-left-[33px] top-5 w-3.5 h-3.5 rounded-full bg-slate-400 ring-4 ring-white"></span>
+                    <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-2">
+                        <div>
+                            <h3 class="text-base sm:text-lg font-bold text-slate-900">
+                                Dakhil <span class="text-sm font-normal text-slate-500">(Equivalent to SSC)</span>
+                            </h3>
+                            <p class="text-sm font-medium text-slate-700 mt-0.5">
+                                Kathalidinga Mujibur Rahman Dakhil Madrasah
+                            </p>
+                            <p class="text-xs text-slate-500 mt-1">
+                                Group: <strong class="text-slate-700">General</strong> &bull; Board: <strong class="text-slate-700">Bangladesh Madrasah Education Board</strong>
+                            </p>
+                        </div>
+                        <div class="sm:text-right shrink-0 mt-1 sm:mt-0">
+                            <span class="inline-block px-3 py-1 rounded-lg bg-white border border-slate-200 text-sm font-bold text-slate-800">
+                                GPA: 4.44 / 5.00
+                            </span>
+                            <p class="text-xs text-slate-500 mt-1">Passing Year: 2021</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Section 3: Academic Projects & Presentations (Cool Slate-Teal Card) -->
+        <section class="cv-card bg-[#f4f8f8] rounded-2xl p-6 sm:p-7 shadow-sm border border-teal-200/70 border-l-4 border-l-teal-700">
+            <div class="flex items-center gap-3 mb-4">
+                <div class="w-9 h-9 rounded-xl bg-teal-100 text-teal-800 flex items-center justify-center shrink-0">
+                    <i class="fa-solid fa-person-chalkboard text-base"></i>
+                </div>
+                <h2 class="font-serif text-xl font-bold text-emeraldScholar-950 tracking-tight">Academic Projects &amp; Presentations</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <!-- Project 1 -->
+                <div class="bg-white rounded-xl p-4 sm:p-5 border border-teal-100 shadow-2xs">
+                    <div class="flex items-center justify-between gap-2 mb-2">
+                        <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-teal-800 bg-teal-50 px-2.5 py-1 rounded-md">
+                            <i class="fa-regular fa-calendar"></i> 2024 – 2026
+                        </span>
+                        <i class="fa-solid fa-desktop text-slate-300"></i>
+                    </div>
+                    <h3 class="font-bold text-slate-900 text-base mb-1.5">
+                        University Course Presentations (CSE &amp; Economics)
+                    </h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Delivered structured academic presentations on fundamental Computer Science concepts and Economic principles as part of interdisciplinary university coursework, demonstrating strong analytical and public speaking skills.
+                    </p>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="bg-white rounded-xl p-4 sm:p-5 border border-teal-100 shadow-2xs">
+                    <div class="flex items-center justify-between gap-2 mb-2">
+                        <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-teal-800 bg-teal-50 px-2.5 py-1 rounded-md">
+                            <i class="fa-regular fa-calendar"></i> 2024 – 2026
+                        </span>
+                        <i class="fa-solid fa-microphone-lines text-slate-300"></i>
+                    </div>
+                    <h3 class="font-bold text-slate-900 text-base mb-1.5">
+                        Academic &amp; Educational Podcasts
+                    </h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Participated in and produced educational podcast discussions focusing on Islamic studies, student life, and contemporary social awareness.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 4: Experience & Extracurricular Activities (Soft Indigo-Slate Card) -->
+        <section class="cv-card bg-[#f7f8fc] rounded-2xl p-6 sm:p-7 shadow-sm border border-indigo-200/60 border-l-4 border-l-slate-700">
+            <div class="flex items-center gap-3 mb-4">
+                <div class="w-9 h-9 rounded-xl bg-slate-200/80 text-slate-800 flex items-center justify-center shrink-0">
+                    <i class="fa-solid fa-briefcase text-base"></i>
+                </div>
+                <h2 class="font-serif text-xl font-bold text-emeraldScholar-950 tracking-tight">Experience &amp; Extracurricular Activities</h2>
+            </div>
+
+            <div class="space-y-3.5">
+                <!-- Experience 1 -->
+                <div class="bg-white rounded-xl p-4 sm:p-5 border border-slate-200/80">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 mb-1.5">
+                        <h3 class="font-bold text-slate-900 text-base">Private Tutor (Academic Mentoring)</h3>
+                        <span class="text-xs font-semibold text-emeraldScholar-800 bg-emeraldScholar-50 border border-emeraldScholar-200 px-2.5 py-0.5 rounded-full w-fit">
+                            2023 – Present
+                        </span>
+                    </div>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Guiding school and madrasah students in core academic subjects, focusing on concept clarity, exam preparation, and moral development.
+                    </p>
+                </div>
+
+                <!-- Experience 2 -->
+                <div class="bg-white rounded-xl p-4 sm:p-5 border border-slate-200/80">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 mb-1.5">
+                        <h3 class="font-bold text-slate-900 text-base">Student Seminar &amp; Campus Activities</h3>
+                        <span class="text-xs font-semibold text-emeraldScholar-800 bg-emeraldScholar-50 border border-emeraldScholar-200 px-2.5 py-0.5 rounded-full w-fit">
+                            2024 – Present
+                        </span>
+                    </div>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Actively participating in departmental study circles, workshops, and student welfare initiatives at IIUC.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 5: Skills & Language Proficiency (Clean White Card with Categorized Badges) -->
+        <section class="cv-card bg-white rounded-2xl p-6 sm:p-7 shadow-sm border border-slate-200/90 border-l-4 border-l-emeraldScholar-700">
+            <div class="flex items-center gap-3 mb-5">
+                <div class="w-9 h-9 rounded-xl bg-emeraldScholar-100 text-emeraldScholar-800 flex items-center justify-center shrink-0">
+                    <i class="fa-solid fa-layer-group text-base"></i>
+                </div>
+                <h2 class="font-serif text-xl font-bold text-emeraldScholar-950 tracking-tight">Skills &amp; Language Proficiency</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <!-- Category 1: Computer & Office Tools -->
+                <div class="bg-slate-50 rounded-xl p-4 border border-slate-200/70">
+                    <h3 class="text-xs font-bold uppercase tracking-wider text-emeraldScholar-900 mb-3 flex items-center gap-2">
+                        <i class="fa-solid fa-laptop-code text-emeraldScholar-700"></i>
+                        Computer &amp; Office Tools
+                    </h3>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-xs font-medium text-slate-700 shadow-2xs">Microsoft Word</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-xs font-medium text-slate-700 shadow-2xs">Microsoft Excel</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-xs font-medium text-slate-700 shadow-2xs">Microsoft PowerPoint</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-xs font-medium text-slate-700 shadow-2xs">Google Docs</span>
+                    </div>
+                </div>
+
+                <!-- Category 2: Core & Soft Skills -->
+                <div class="bg-slate-50 rounded-xl p-4 border border-slate-200/70">
+                    <h3 class="text-xs font-bold uppercase tracking-wider text-emeraldScholar-900 mb-3 flex items-center gap-2">
+                        <i class="fa-solid fa-user-check text-emeraldScholar-700"></i>
+                        Core &amp; Soft Skills
+                    </h3>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-xs font-medium text-slate-700 shadow-2xs">Academic Writing</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-xs font-medium text-slate-700 shadow-2xs">Public Speaking &amp; Presentation</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-xs font-medium text-slate-700 shadow-2xs">Teamwork</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-xs font-medium text-slate-700 shadow-2xs">Leadership</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-xs font-medium text-slate-700 shadow-2xs">Time Management</span>
+                    </div>
+                </div>
+
+                <!-- Category 3: Language Proficiency -->
+                <div class="bg-emeraldScholar-50/60 rounded-xl p-4 border border-emeraldScholar-100">
+                    <h3 class="text-xs font-bold uppercase tracking-wider text-emeraldScholar-900 mb-3 flex items-center gap-2">
+                        <i class="fa-solid fa-language text-emeraldScholar-700"></i>
+                        Language Proficiency
+                    </h3>
+                    <ul class="space-y-2 text-xs text-slate-700">
+                        <li class="bg-white px-3 py-1.5 rounded-lg border border-emeraldScholar-100">
+                            <strong class="text-emeraldScholar-950">Bengali:</strong> Native
+                        </li>
+                        <li class="bg-white px-3 py-1.5 rounded-lg border border-emeraldScholar-100">
+                            <strong class="text-emeraldScholar-950">English:</strong> Proficient in Reading, Writing, and Speaking
+                        </li>
+                        <li class="bg-white px-3 py-1.5 rounded-lg border border-emeraldScholar-100">
+                            <strong class="text-emeraldScholar-950">Arabic:</strong> Proficient in Speaking and Writing
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 6: Academic Reference (Warm Sandstone / Gold Accent Card) -->
+        <section class="cv-card bg-[#faf8f2] rounded-2xl p-6 sm:p-7 shadow-sm border border-amber-200/80 border-l-4 border-l-goldAccent-600">
+            <div class="flex items-center gap-3 mb-4">
+                <div class="w-9 h-9 rounded-xl bg-goldAccent-100 text-goldAccent-600 flex items-center justify-center shrink-0">
+                    <i class="fa-solid fa-user-tie text-base"></i>
+                </div>
+                <h2 class="font-serif text-xl font-bold text-emeraldScholar-950 tracking-tight">Academic Reference</h2>
+            </div>
+
+            <div class="bg-white rounded-xl p-4 sm:p-5 border border-amber-100 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                    <h3 class="text-base sm:text-lg font-bold text-slate-900">Afif Hossain</h3>
+                    <p class="text-sm font-medium text-emeraldScholar-800">
+                        Lecturer, Faculty of Shariah and Islamic Studies
+                    </p>
+                    <p class="text-xs sm:text-sm text-slate-600 mt-0.5">
+                        International Islamic University Chittagong (IIUC)
+                    </p>
+                </div>
+                <div class="shrink-0">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-200 text-sm font-medium text-slate-800">
+                        <i class="fa-solid fa-phone text-goldAccent-600"></i>
+                        <span contenteditable="true" title="Click to edit reference phone number">01000000000</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Clean Academic Footer -->
+    <footer class="max-w-4xl mx-auto px-4 sm:px-6 pb-10 pt-2 text-center text-xs text-slate-500">
+        <div class="border-t border-slate-200 pt-5 flex flex-col sm:flex-row items-center justify-between gap-2">
+            <p>&copy; <span id="current-year">2026</span> <strong>Nasir Ahmed</strong> (ID: HS243023) &bull; All Rights Reserved.</p>
+            <p class="text-slate-400">Department of Sciences of Hadith and Islamic Studies, IIUC</p>
+        </div>
+    </footer>
+
+    <!-- Interactive Script for Sticky Header Scroll Behavior & Clipboard Helper -->
+    <script>
+        // Set current year automatically
+        document.getElementById('current-year').textContent = new Date().getFullYear();
+
+        // Handle smooth sticky header transition on scroll
+        const stickyHeader = document.getElementById('sticky-header');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 60) {
+                stickyHeader.classList.add('is-scrolled');
+            } else {
+                stickyHeader.classList.remove('is-scrolled');
+            }
+        }, { passive: true });
+
+        // Copy email helper using fallback-safe document.execCommand
+        function copyEmail() {
+            const email = 'nasirahmediiuc24@gmail.com';
+            const tempInput = document.createElement('input');
+            tempInput.value = email;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+
+            const btnText = document.getElementById('copy-btn-text');
+            const originalText = btnText.textContent;
+            btnText.textContent = 'Copied!';
+            setTimeout(() => {
+                btnText.textContent = originalText;
+            }, 2000);
+        }
+    </script>
+</body>
+</html>
